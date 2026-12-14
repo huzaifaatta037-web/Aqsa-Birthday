@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aqsa!</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#713b58;
+    background:radial-gradient(circle at top,#fff7fb 0,#ffe4ef 45%,#ffd2e3 100%);
+    overflow-x:hidden;display:grid;place-items:center;padding:28px 16px}
+  .sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .sparkles span{position:absolute;bottom:-40px;opacity:.65;animation:float 12s linear infinite}
+  .sparkles span:nth-child(1){left:8%;font-size:25px;animation-delay:0s}
+  .sparkles span:nth-child(2){left:23%;font-size:18px;animation-delay:3s}
+  .sparkles span:nth-child(3){left:44%;font-size:28px;animation-delay:6s}
+  .sparkles span:nth-child(4){left:67%;font-size:20px;animation-delay:1s}
+  .sparkles span:nth-child(5){left:86%;font-size:30px;animation-delay:4s}
+  @keyframes float{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+  .card{position:relative;z-index:1;width:min(620px,100%);text-align:center;
+    background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);
+    border-radius:30px;padding:clamp(28px,6vw,52px) clamp(20px,5vw,44px);
+    box-shadow:0 20px 60px rgba(160,75,115,.18);backdrop-filter:blur(8px)}
+  .topline{font: bold 12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#c36b91}
+  h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:18px 0 8px;color:#c34f83}
+  .name{font-style:italic;color:#8e4770}
+  .subtitle{font:14px Arial,sans-serif;letter-spacing:2px;color:#b56a8c;text-transform:uppercase}
+  .cake{font-size:86px;margin:24px 0 14px;filter:drop-shadow(0 8px 8px #e9a9c5)}
+  .message{font-size:clamp(17px,4vw,20px);line-height:1.75;margin:12px auto;max-width:470px}
+  .wish{font-size:17px;line-height:1.8;color:#92536f;margin:18px auto 26px;max-width:470px}
+  button{border:0;border-radius:999px;padding:15px 27px;background:linear-gradient(135deg,#e982ad,#c95389);
+    color:white;font-weight:bold;font-size:15px;letter-spacing:.5px;cursor:pointer;
+    box-shadow:0 8px 20px #d98bab66;transition:transform .2s}
+  button:hover{transform:translateY(-3px)}
+  #surprise{display:none;margin-top:22px;font-size:22px;color:#c34f83;line-height:1.6}
+  .footer{margin-top:30px;font:12px Arial,sans-serif;letter-spacing:1px;color:#c184a0}
+  .heart{color:#e16d9c}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sparkles" aria-hidden="true">
+  <span>💗</span><span>✨</span><span>🌸</span><span>💖</span><span>✨</span>
+</div>
+<main class="card">
+  <div class="topline">A little celebration for you</div>
+  <h1>Happy Birthday<br><span class="name">Aqsa!</span></h1>
+  <div class="subtitle">Today is all about you</div>
+  <div class="cake" aria-label="Birthday cake">🎂</div>
+  <p class="message">May your special day be filled with happiness, sweet surprises, and beautiful memories.</p>
+  <p class="wish">May the year ahead bring you endless reasons to smile, wonderful adventures, and all the lovely things your heart wishes for. Keep shining! 🌷</p>
+  <button type="button" onclick="showSurprise()">Open your birthday surprise ✨</button>
+  <div id="surprise">You deserve all the happiness in the world, Aqsa! 💕<br>Have the sweetest birthday ever! 🎀</div>
+  <div class="footer">MADE WITH <span class="heart">♥</span> JUST FOR YOU</div>
+</main>
+<script>
+function showSurprise(){
+  document.getElementById('surprise').style.display='block';
+  document.querySelector('button').textContent='Sending you lots of love 💗';
+  for(let i=0;i<18;i++){
+    const e=document.createElement('span');
+    e.textContent=['💖','✨','🌸','💕'][i%4];
+    e.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${18+Math.random()*22}px;pointer-events:none;z-index:5;animation:pop 2.4s ease-out forwards`;
+    document.body.appendChild(e);setTimeout(()=>e.remove(),2400);
+  }
+}
+const style=document.createElement('style');
+style.textContent='@keyframes pop{0%{transform:scale(.3) translateY(0);opacity:0}20%{opacity:1}100%{transform:scale(1.2) translateY(-90px);opacity:0}}';
+document.head.appendChild(style);
+</script>
+</body>
+</html>
